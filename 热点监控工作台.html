@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>AI 热点创作工作台</title>
+<style>
+:root{--ink:#423531;--accent:#793f45;--line:#d9cbba;--muted:#695c51;--paper:#fffaf0;color:var(--ink);background:#f5efdf;font-family:Nunito,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(1150px,92%);margin:24px auto 70px}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}
+a,summary{color:var(--accent);text-underline-offset:.23em}a:hover{color:#53252a}:focus-visible{outline:3px solid #963c58;outline-offset:3px}
+.cover{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 4px 26px}.opening{position:relative;padding-left:58px}.pencil{position:absolute;left:0;top:4px;font-size:49px;color:#a65147;transform:rotate(-14deg)}h1,h2{font-family:KaiTi,STKaiti,"Kaiti SC","Songti SC",serif}h1{font-size:clamp(34px,5vw,64px);line-height:1.18;margin:0;letter-spacing:-.045em}.opening p{display:table;background:#ffe493;transform:rotate(-2deg);margin:8px 0 0;padding:3px 12px;color:#62481e;font-weight:600}
+.tools{width:min(310px,100%);display:grid;gap:6px;padding:15px 18px;background:#faf6ef;border:1px dashed #bcab96;border-radius:5px 22px 7px 15px}.tools label{display:grid;grid-template-columns:64px 1fr;align-items:center;font-size:13px;color:var(--muted)}input,select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px;font-size:14px}.stamp{font-size:11px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end;border-bottom:2px dashed var(--line);padding:0 3px 5px}nav a{display:block;background:#f7cdbd;padding:7px 15px;color:var(--ink);border-radius:8px 9px 2px 2px;text-decoration:none;font-size:14px;font-weight:650;transform:rotate(-2deg)}nav a:nth-child(2){background:#dbe6c8;transform:rotate(2deg)}nav a:nth-child(3){background:#e3d9f3}nav a:nth-child(4){background:#d1e8ea;transform:rotate(1deg)}
+section{margin-top:40px;scroll-margin-top:12px;min-width:0}.section-head{display:flex;align-items:center;gap:9px}h2{margin:0;font-size:clamp(25px,3vw,39px);line-height:1.35}.count{color:#74644c;border:1px solid #cdbda4;border-radius:50%;min-width:29px;padding:3px;text-align:center;font:italic 13px Georgia,serif}.intro{font-size:14px;color:var(--muted);line-height:1.7;margin:6px 0 22px}
+.focus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));align-items:start;gap:24px 18px;padding:6px 4px}.focus-card{--note:#fce8a9;--tilt:-.6deg;position:relative;transform:rotate(var(--tilt));background:var(--note);padding:25px 19px 18px;border-radius:3px 8px 18px 4px;box-shadow:1px 4px 0 #62472d16;display:grid;gap:10px}.focus-card:nth-child(3n+2){--note:#f7d8cf;--tilt:.65deg;margin-top:12px}.focus-card:nth-child(3n){--note:#d8e6d5;--tilt:-.25deg}.focus-card:before{content:"";background:#e3c9a5;position:absolute;width:56px;height:14px;top:-6px;left:calc(50% - 28px);transform:rotate(-5deg);clip-path:polygon(0 8%,98% 0,94% 30%,100% 49%,94% 66%,100% 96%,0 100%,6% 68%,1% 43%,6% 20%)}
+.focus-card h3{font-size:19px;line-height:1.4}.focus-chat{min-width:0}.focus-chat>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#fffdf9a8;border:1px solid #967b6459;border-radius:14px;color:#6a4450;font-size:13px;font-weight:650}.focus-chat>summary::-webkit-details-marker{display:none}.focus-chat>summary:after{content:"＋";font-size:17px;line-height:1}.focus-chat[open]>summary:after{content:"－"}.focus-chat-body{display:grid;gap:10px;padding-top:13px}.focus-chat-body .meta{order:0}
+article{overflow-wrap:anywhere;min-width:0}.meta,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}.meta,.actions,.lesson h4{font-size:12px}.meta{color:var(--muted)}.status{border:1px solid #a38c7580;border-radius:15px;padding:2px 7px}h3{margin:0;font-size:19px;line-height:1.45}article p,details{font-size:14px;line-height:1.72;margin:0}.hook{font-weight:650;border-left:3px solid #ac6d51;padding-left:10px}.lesson h4{margin:0;color:#6c4338}.lesson{padding-top:7px;border-top:1px dashed #8d735751}.actions{padding-top:5px;font-weight:650}.actions button{padding:6px 10px;border:1px solid #ad8c75;background:#fff9e9;border-radius:15px}
+.columns{display:grid;grid-template-columns:1.13fr .87fr;gap:40px;align-items:start}#updates .items{border-left:2px dashed #c4ad95;margin-left:6px;padding-left:23px}#updates .entry{position:relative;display:grid;gap:5px;padding:0 0 24px}#updates .entry:before{content:"";position:absolute;left:-29px;top:3px;width:10px;height:10px;border-radius:50%;background:#bd8067}
+#social .items{display:grid;gap:12px}#social .entry{background:#eee5f5;border-radius:20px 20px 20px 4px;padding:18px;display:grid;gap:7px}#social .entry:nth-child(even){margin-left:12px;background:#e3e9ee}
+.source-grid{display:flex;flex-wrap:wrap;gap:12px}.source-grid .card{flex:1 1 220px;max-width:360px;border-radius:4px 18px 18px 4px;border-left:5px solid #9fb4ac;background:#f9f7ed;padding:13px 16px;display:grid;gap:6px}.source-grid h3{font-size:16px}.empty{font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:15px}
+#feedback{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:9px 15px;border-radius:20px;font-size:14px;z-index:2}#feedback:empty{display:none}
+.quick-sources{margin-top:20px;padding:14px 17px;background:#fff5dc;border:1px dashed #d6b98e;border-radius:10px 22px 12px 18px}.quick-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.quick-head strong{font-size:16px}.quick-head a{font-size:13px}.quick-head p{margin:2px 0 0;color:var(--muted);font-size:13px}.quick-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}.quick-links a{display:inline-block;padding:7px 12px;border-radius:18px;background:#fffdf7;border:1px solid #dec8a8;text-decoration:none;font-size:13px;font-weight:650}.quick-links a:nth-child(3n+2){background:#f4e9f8;border-color:#d8c5df}.quick-links a:nth-child(3n){background:#e8f0e6;border-color:#c8d8c4}
+@media(max-width:740px){main{margin-top:12px}.cover{align-items:flex-start;flex-direction:column;gap:18px;padding:15px 0 20px}.tools{width:100%}.columns{grid-template-columns:1fr;gap:0}.focus-card:nth-child(3n+2){margin:0}.opening{padding-left:40px}.pencil{font-size:37px}.source-grid .card{max-width:none}}
+@media(max-width:460px){nav{gap:5px}nav a{font-size:13px;padding:7px 9px}.focus-grid{grid-template-columns:1fr;gap:17px}section{margin-top:29px}.focus-card{--tilt:0deg!important}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.focus-card{animation:arrive .32s ease-out;transition:transform .24s ease,box-shadow .24s ease}.pencil{animation:scribble .85s ease-out}nav a{transition:transform .2s ease}@keyframes arrive{from{opacity:.55;transform:translateY(7px) rotate(var(--tilt))}}@keyframes scribble{40%{transform:rotate(-24deg)}70%{transform:rotate(-8deg)}}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.focus-card:hover{transform:translateY(-2px);box-shadow:1px 6px 9px #62472d19}nav a:hover{transform:translateY(-2px) rotate(0deg)}}
+</style>
+</head>
+<body>
+<main><header class="cover"><div class="opening"><span class="pencil" aria-hidden="true">✎</span><h1>我的 AI 灵感簿</h1><p>先讲明白 → 再教会用</p></div><div class="tools"><label>翻到哪天<select id="date"></select></label><label class="search">找个灵感<input type="search" id="search" placeholder="搜工具、话题或作者"></label><span class="stamp" id="stamp"></span></div></header>
+<nav aria-label="手帐书签"><a href="#focus">今天想拍</a><a href="#updates">新鲜事</a><a href="#social">刷到的灵感</a><a href="#sources">信息源链接</a></nav>
+<aside class="quick-sources" aria-label="常用信息源"><div class="quick-head"><div><strong>📎 常用信息源</strong><p>日报里每条也有原文链接，这里放每天顺手要查的入口。</p></div><a href="#sources" id="all-sources">看全部信息源 ↓</a></div><div class="quick-links" id="quick-links"></div></aside>
+<section id="focus"><div class="section-head"><h2>今天想拍</h2><span class="count"></span></div><p class="intro">选一个观众遇到过的问题，用一句大白话开场，再带观众动手试。</p><div class="focus-grid items"></div></section>
+<div class="columns"><section id="updates"><div class="section-head"><h2>刚冒出来的新鲜事</h2><span class="count"></span></div><p class="intro">看看工具改了什么，哪些新功能值得录屏演示。</p><div class="items"></div></section>
+<section id="social"><div class="section-head"><h2>刷到的灵感</h2><span class="count"></span></div><p class="intro">看看其他创作者怎样提问、举例和演示。</p><div class="items"></div></section></div>
+<section id="sources"><div class="section-head"><h2>全部信息源链接</h2><span class="count"></span></div><p class="intro">拍摄前查原文，核对功能、适用设备和使用条件。</p><div class="source-grid items"></div></section></main>
+<div role="status" id="feedback"></div>
+<script type="application/json" id="workbench-data">{"reports":[{"date":"2026-12-06","updated_at":"2026-12-06T00:07:25+08:00","focus":[{"title":"Grok Bot 能帮你干活到哪一步？","category":"入门科普 · 工具教程","hook":"这个 AI 能用云端电脑帮你干活，到底能做到哪一步？","plain":"Grok Bot 是能持续处理任务的 AI 助手。你像给同事发消息一样交代工作，它可以使用云端电脑上的网页和应用，并在需要时请你批准；它和普通 Grok 聊天不是同一个产品。","tutorial":"从官方页面下载并打开 Grok Bot → 登录有使用权限的账号 → 给首个 Bot 发一条小任务，例如“整理 3 条公开 AI 新闻并附来源，不要发布” → 检查结果。","angle":"先讲普通聊天与能做事的 Bot 有什么不同，再录屏演示第一条只读任务。账号权限、连接应用和审批点以实际界面为准。","why":"用户指定的工具，适合作为 AI 科普和工具教程的系列起点；这是常青选题，不作为当天热度证明。","status":"官方说明已核 · 本机操作待录屏","url":"https://docs.grok.com/grok-bot/get-started","source_label":"Grok Bot 官方入门文档"},{"title":"Seed Audio 1.5 能给视频配声吗？","category":"工具教程","hook":"同一段无声视频，让 AI 配声后会有什么变化？","plain":"这是字节 Seed 的音频生成模型，可以参考画面、文字和声音来制作对白、音效或音乐。","tutorial":"准备一段约 10 秒的无声画面 → 打开官方产品页的体验入口 → 对比生成前后的声音；先核实你的账号能否使用。","angle":"拍一条“是什么”科普，再拍一条同一画面前后对比的上手教程。","why":"字节 Seed 11 月 30 日发布，和短视频创作场景直接相关。","status":"官方发布已核 · 实操待测","url":"https://seed.bytedance.com/zh/seedaudio1_5","source_label":"字节跳动 Seed · 11/30"},{"title":"主动 AI 助手是什么？","category":"概念科普","hook":"以前是你问 AI，现在能不能让它主动提醒你？","plain":"主动助手是你先交代目标，它之后持续留意变化，在合适的时候回来告诉你。","tutorial":"在支持的 ChatGPT 版本里设置一个简单的监测目标，并查看后续活动；录屏前核对账号是否开放。","angle":"用“盯价格变化”这样的生活例子解释，再展示一个实际设置步骤；不承诺所有地区和账号可用。","why":"OpenAI 12 月 2 日宣布扩大 Dots 可用范围，适合讲清“主动助手”和普通聊天的区别。","status":"官方发布已核 · 账号可用性待核","url":"https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/","source_label":"OpenAI · 12/02"},{"title":"AI 视频为什么越做越乱？","category":"观众问题","hook":"一条 AI 视频越生成越跑偏，问题可能出在哪？","plain":"AI 生成视频时，角色、动作和前后镜头可能接不上；观众最直观地能看到这种差别。","tutorial":"用同一主题分别尝试“一句长指令”和“分镜逐段描述”，展示两版结果，记录失败点。","angle":"借近期同类抖音作品发现观众问题，用自己的实测做教程；不能直接沿用原帖结论。","why":"发现近期抖音同题材视频，具体互动与传播仍待原帖复核。","status":"抖音选题线索 · 效果待实测","url":"https://www.douyin.com/video/7714994060298090597","source_label":"抖音原帖 · 12/03"}],"updates":[{"title":"Seed Audio 1.5 发布","organization":"字节跳动 Seed","published_at":"2026-11-30","summary":"官方介绍其支持视频画面参考、文本与音频参考，面向音频创作。","angle":"把“画面配声”讲成普通创作者能看懂的前后对比。","url":"https://seed.bytedance.com/zh/seedaudio1_5","status":"官方原文已核"},{"title":"ChatGPT Dots 扩大可用范围","organization":"OpenAI","published_at":"2026-12-02","summary":"官方将主动助手 Dots 扩展到更多订阅计划和地区；具体可用范围以账号为准。","angle":"解释主动助手如何与普通问答不同，再确认用户自己的使用入口。","url":"https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/","status":"官方原文已核"},{"title":"Google 汇总 11 月 AI 更新","organization":"Google","published_at":"2026-12-03","summary":"Google 官方回顾 Gemini 4 系列等 11 月更新；这是一篇回顾，不是 12 月新模型发布。","angle":"先挑一项普通人能实际体验的功能，再做大白话解释。","url":"https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/","status":"官方回顾已核"},{"title":"ChatGPT 支持直接编辑插件","organization":"OpenAI","published_at":"2026-12-03","summary":"官方更新日志写明，有编辑权限的用户可以在 ChatGPT 中直接编辑插件。","angle":"适合“AI 工具怎么定制”的进阶教程；先核对自己账号权限。","url":"https://help.openai.com/en/articles/6825453-chatgpt-release-notes","status":"官方日志已核 · 权限待核"}],"social":[{"title":"为什么 AI 视频越往后越乱","platform":"抖音","published_at":"2026-12-03 16:37","author":"原帖作者待核","metrics_note":"原帖完整互动未核；不标爆款。","angle":"观众问题明确，可用自己的两版生成结果解释分镜。","url":"https://www.douyin.com/video/7714994060298090597","status":"原帖线索"},{"title":"AI 一键做电影的演示","platform":"抖音","published_at":"2026-12-03 21:27","author":"原帖作者待核","metrics_note":"搜索页有互动摘要，尚未回原帖同一时点核全。","angle":"观察开头如何展示效果，再用自己实测说明流程与限制。","url":"https://www.douyin.com/video/7715068821962280219","status":"原帖线索"},{"title":"豆包接入剪映自动剪辑","platform":"抖音","published_at":"2026-12-02 10:29","author":"原帖作者待核","metrics_note":"工具连接能力与互动数据均待官方/原帖核实。","angle":"先确认功能是否真的可用，再做“能省哪一步”的教程。","url":"https://www.douyin.com/video/7714528297116667046","status":"创作者说法待核"}],"sources":[{"label":"Grok Bot 官方入门文档","category":"工具教程","url":"https://docs.grok.com/grok-bot/get-started","frequency":"按需","note":"核对安装、账号使用条件、首个 Bot 任务和审批步骤；与普通 Grok 聊天区分。"},{"label":"Grok Bot 产品说明","category":"官方产品","url":"https://grok.com/help/products-and-models/what-is-grok-bot","frequency":"按需","note":"用官方大白话说明 Grok Bot 是有云端电脑、可持续处理任务的助手。"},{"label":"抖音 AI 工具搜索","category":"站内选题","url":"https://www.douyin.com/search/AI%E5%B7%A5%E5%85%B7","frequency":"每日","note":"找普通用户的问题、教程标题与近期作品；回原帖核发布时间和互动。"},{"label":"抖音 AI 视频搜索","category":"站内选题","url":"https://www.douyin.com/search/AI%E8%A7%86%E9%A2%91","frequency":"每日","note":"看视觉案例和评论区需求；单条高赞不代表赛道持续热。"},{"label":"抖音热点榜","category":"全站热度","url":"https://www.douyin.com/share/billboard/","frequency":"每日","note":"从全站热点筛出能用 AI 大白话解释或实测的议题。"},{"label":"巨量算数","category":"搜索趋势","url":"https://trendinsight.oceanengine.com/","frequency":"每周","note":"查工具名与观众问题的搜索变化；指数不是播放量。"},{"label":"字节跳动 Seed","category":"官方更新","url":"https://seed.bytedance.com/zh/","frequency":"每日","note":"模型发布和创作能力以官方原文为准。"},{"label":"OpenAI 产品更新","category":"官方更新","url":"https://openai.com/news/product-releases/","frequency":"每日","note":"查 ChatGPT 和 AI 助手的新功能，再核可用地区。"},{"label":"Google AI 博客","category":"官方更新","url":"https://blog.google/innovation-and-ai/","frequency":"每日","note":"关注 Gemini 与面向普通人的工具，避免把月度回顾说成当日发布。"},{"label":"抖音 AI 内容标识规则","category":"发布规则","url":"https://trust.douyin.com/article/69831756697378034","frequency":"按需","note":"制作 AI 生成画面、声音等内容时，按平台当前规则检查标识要求。"}]},{"date":"2026-12-05","updated_at":"2026-12-05T23:59:31+08:00","focus":[{"title":"Seed Audio 1.5 能做什么？","category":"工具教程","hook":"同一段无声视频，让 AI 配声后会有什么变化？","plain":"这是字节 Seed 的音频生成模型，可以参考画面、文字和声音来制作对白、音效或音乐。","tutorial":"准备一段约 10 秒的无声画面 → 打开官方产品页的体验入口 → 对比生成前后的声音；先核实你的账号能否使用。","angle":"拍一条“是什么”科普，再拍一条同一画面前后对比的上手教程。","why":"字节 Seed 11 月 30 日发布，和短视频创作场景直接相关。","status":"官方发布已核 · 实操待测","url":"https://seed.bytedance.com/zh/seedaudio1_5","source_label":"字节跳动 Seed · 11/30"},{"title":"主动 AI 助手是什么？","category":"概念科普","hook":"以前是你问 AI，现在能不能让它主动提醒你？","plain":"主动助手是你先交代目标，它之后持续留意变化，在合适的时候回来告诉你。","tutorial":"在支持的 ChatGPT 版本里设置一个简单的监测目标，并查看后续活动；录屏前核对账号是否开放。","angle":"用“盯价格变化”这样的生活例子解释，再展示一个实际设置步骤；不承诺所有地区和账号可用。","why":"OpenAI 12 月 2 日宣布扩大 Dots 可用范围，适合讲清“主动助手”和普通聊天的区别。","status":"官方发布已核 · 账号可用性待核","url":"https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/","source_label":"OpenAI · 12/02"},{"title":"AI 视频为什么越做越乱？","category":"观众问题","hook":"一条 AI 视频越生成越跑偏，问题可能出在哪？","plain":"AI 生成视频时，角色、动作和前后镜头可能接不上；观众最直观地能看到这种差别。","tutorial":"用同一主题分别尝试“一句长指令”和“分镜逐段描述”，展示两版结果，记录失败点。","angle":"借近期同类抖音作品发现观众问题，用自己的实测做教程；不能直接沿用原帖结论。","why":"发现近期抖音同题材视频，具体互动与传播仍待原帖复核。","status":"抖音选题线索 · 效果待实测","url":"https://www.douyin.com/video/7714994060298090597","source_label":"抖音原帖 · 12/03"}],"updates":[{"title":"Seed Audio 1.5 发布","organization":"字节跳动 Seed","published_at":"2026-11-30","summary":"官方介绍其支持视频画面参考、文本与音频参考，面向音频创作。","angle":"把“画面配声”讲成普通创作者能看懂的前后对比。","url":"https://seed.bytedance.com/zh/seedaudio1_5","status":"官方原文已核"},{"title":"ChatGPT Dots 扩大可用范围","organization":"OpenAI","published_at":"2026-12-02","summary":"官方将主动助手 Dots 扩展到更多订阅计划和地区；具体可用范围以账号为准。","angle":"解释主动助手如何与普通问答不同，再确认用户自己的使用入口。","url":"https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/","status":"官方原文已核"},{"title":"Google 汇总 11 月 AI 更新","organization":"Google","published_at":"2026-12-03","summary":"Google 官方回顾 Gemini 4 系列等 11 月更新；这是一篇回顾，不是 12 月新模型发布。","angle":"先挑一项普通人能实际体验的功能，再做大白话解释。","url":"https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/","status":"官方回顾已核"},{"title":"ChatGPT 支持直接编辑插件","organization":"OpenAI","published_at":"2026-12-03","summary":"官方更新日志写明，有编辑权限的用户可以在 ChatGPT 中直接编辑插件。","angle":"适合“AI 工具怎么定制”的进阶教程；先核对自己账号权限。","url":"https://help.openai.com/en/articles/6825453-chatgpt-release-notes","status":"官方日志已核 · 权限待核"}],"social":[{"title":"为什么 AI 视频越往后越乱","platform":"抖音","published_at":"2026-12-03 16:37","author":"原帖作者待核","metrics_note":"原帖完整互动未核；不标爆款。","angle":"观众问题明确，可用自己的两版生成结果解释分镜。","url":"https://www.douyin.com/video/7714994060298090597","status":"原帖线索"},{"title":"AI 一键做电影的演示","platform":"抖音","published_at":"2026-12-03 21:27","author":"原帖作者待核","metrics_note":"搜索页有互动摘要，尚未回原帖同一时点核全。","angle":"观察开头如何展示效果，再用自己实测说明流程与限制。","url":"https://www.douyin.com/video/7715068821962280219","status":"原帖线索"},{"title":"豆包接入剪映自动剪辑","platform":"抖音","published_at":"2026-12-02 10:29","author":"原帖作者待核","metrics_note":"工具连接能力与互动数据均待官方/原帖核实。","angle":"先确认功能是否真的可用，再做“能省哪一步”的教程。","url":"https://www.douyin.com/video/7714528297116667046","status":"创作者说法待核"}],"sources":[{"label":"抖音 AI 工具搜索","category":"站内选题","url":"https://www.douyin.com/search/AI%E5%B7%A5%E5%85%B7","frequency":"每日","note":"找普通用户的问题、教程标题与近期作品；回原帖核发布时间和互动。"},{"label":"抖音 AI 视频搜索","category":"站内选题","url":"https://www.douyin.com/search/AI%E8%A7%86%E9%A2%91","frequency":"每日","note":"看视觉案例和评论区需求；单条高赞不代表赛道持续热。"},{"label":"抖音热点榜","category":"全站热度","url":"https://www.douyin.com/share/billboard/","frequency":"每日","note":"从全站热点筛出能用 AI 大白话解释或实测的议题。"},{"label":"巨量算数","category":"搜索趋势","url":"https://trendinsight.oceanengine.com/","frequency":"每周","note":"查工具名与观众问题的搜索变化；指数不是播放量。"},{"label":"字节跳动 Seed","category":"官方更新","url":"https://seed.bytedance.com/zh/","frequency":"每日","note":"模型发布和创作能力以官方原文为准。"},{"label":"OpenAI 产品更新","category":"官方更新","url":"https://openai.com/news/product-releases/","frequency":"每日","note":"查 ChatGPT 和 AI 助手的新功能，再核可用地区。"},{"label":"Google AI 博客","category":"官方更新","url":"https://blog.google/innovation-and-ai/","frequency":"每日","note":"关注 Gemini 与面向普通人的工具，避免把月度回顾说成当日发布。"},{"label":"抖音 AI 内容标识规则","category":"发布规则","url":"https://trust.douyin.com/article/69831756697378034","frequency":"按需","note":"制作 AI 生成画面、声音等内容时，按平台当前规则检查标识要求。"}]}]}</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const sections=['focus','updates','social','sources'];
+const date=byId('date'), search=byId('search');
+const rawData=byId('workbench-data').textContent.trim();
+if(!rawData.startsWith('{')){
+  const destination=new URL('热点监控工作台.html',location.href);
+  destination.hash=location.hash;
+  const notice=element('p','这是制作模板，正在打开有日报和链接的工作台。','empty');
+  const fallback=element('a','点这里打开工作台');
+  fallback.href=destination.href;
+  notice.append(' ',fallback);
+  byId('quick-links').append(notice);
+  location.replace(destination.href);
+}
+let reports=[];
+try{
+  const data=JSON.parse(rawData);
+  reports=data.reports.filter(r=>r && typeof r.date==='string').sort((a,b)=>b.date.localeCompare(a.date));
+}catch{}
+function element(tag,value,cls){
+  const e=document.createElement(tag);
+  if(value!=null)e.textContent=String(value);
+  if(cls)e.className=cls;
+  return e;
+}
+function append(parent,tag,value,cls){
+  if(!value)return;
+  const child=element(tag,value,cls);parent.append(child);return child;
+}
+function link(parent,raw,label){
+  try{
+    const url=new URL(raw);
+    if(!['http:','https:'].includes(url.protocol))return;
+    const a=element('a',(label||'查看来源')+' ↗');
+    a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);
+  }catch{}
+}
+let feedbackTimer;
+function announce(message){
+  byId('feedback').textContent=message;clearTimeout(feedbackTimer);
+  feedbackTimer=setTimeout(()=>byId('feedback').textContent='',2400);
+}
+async function copy(value){
+  try{await navigator.clipboard.writeText(value);announce('已复制开场钩子');return}catch{}
+  const field=element('textarea');field.value=value;
+  document.body.append(field);field.select();
+  let done=false;
+  try{done=document.execCommand('copy')}catch{}
+  field.remove();announce(done?'已复制开场钩子':'请选中开场文案，手动复制');
+}
+function item(kind,d){
+  const isFocus=kind==='focus',isSource=kind==='sources';
+  const card=element('article',null,isFocus?'card focus-card':isSource?'card':'entry');
+  const body=isFocus?element('div',null,'focus-chat-body'):card;
+  const meta=element('div',null,'meta');
+  [d.category,d.organization,d.platform,d.author,d.published_at,d.frequency].filter(Boolean).forEach(t=>append(meta,'span',t));
+  append(meta,'span',d.status,'status');
+  if(meta.childElementCount)body.append(meta);
+  append(card,'h3',d.title||d.label);
+  append(body,'p',d.hook,'hook');
+  if(isFocus){
+    for(const [title,explanation] of [['先讲明白 · 一句大白话',d.plain],['再教会用 · 第一步',d.tutorial]]){
+      if(!explanation)continue;
+      const lesson=element('div',null,'lesson');
+      lesson.append(element('h4',title),element('p',explanation));
+      body.append(lesson);
+    }
+  }
+  append(body,'p',d.summary||d.note);
+  append(body,'p',d.metrics_note);
+  if(d.angle)append(body,'p','可以这样拍 · '+d.angle);
+  if(d.why){
+    const details=element('details');
+    details.append(element('summary','为什么值得看'),element('p',d.why));body.append(details);
+  }
+  const actions=element('div',null,'actions');
+  if(isFocus && d.hook){
+    const button=element('button','复制开场');button.type='button';button.onclick=()=>copy(d.hook);actions.append(button);
+  }
+  link(actions,d.url,d.source_label||(isSource?'打开信息源':kind==='social'?'查看样本':'查看原文'));
+  if(actions.childElementCount)body.append(actions);
+  if(isFocus){
+    const drawer=element('details',null,'focus-chat');
+    drawer.append(element('summary','点开看看怎么讲'),body);
+    card.append(drawer);
+  }
+  return card;
+}
+reports.forEach((r,i)=>{const opt=element('option',r.date);opt.value=String(i);date.append(opt)});
+function render(){
+  const report=reports[Number(date.value)]||{};
+  byId('stamp').textContent=report.updated_at?'更新于 '+report.updated_at:'';
+  const quick=byId('quick-links');
+  quick.replaceChildren();
+  const seen=new Set();
+  for(const source of Array.isArray(report.sources)?report.sources:[]){
+    if(seen.has(source.category))continue;
+    const before=quick.childElementCount;
+    link(quick,source.url,source.label);
+    if(quick.childElementCount>before)seen.add(source.category);
+    if(quick.childElementCount>=5)break;
+  }
+  byId('all-sources').textContent='看全部 '+(Array.isArray(report.sources)?report.sources.length:0)+' 个信息源 ↓';
+  const query=search.value.toLocaleLowerCase().trim();
+  for(const kind of sections){
+    const group=byId(kind),list=group.querySelector('.items');
+    const rows=Array.isArray(report[kind])?report[kind].filter(r=>r && typeof r==='object'):[];
+    const visible=rows.filter(r=>Object.entries(r).some(([k,v])=>k!=='url' && String(v).toLocaleLowerCase().includes(query)));
+    group.querySelector('.count').textContent=query?visible.length+' / '+rows.length:String(rows.length).padStart(2,'0');
+    list.replaceChildren(...visible.map(d=>item(kind,d)));
+    if(!visible.length)list.append(element('p',query?'没有匹配的条目':!reports.length?'暂无日报':kind==='social'?'本期尚未收录可核验的抖音样本':'本期暂无条目','empty'));
+  }
+}
+date.disabled=!reports.length;date.onchange=render;search.oninput=render;if(rawData.startsWith('{'))render();
+</script></body></html>
